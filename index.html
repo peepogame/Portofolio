@@ -26,7 +26,20 @@
     body { background: #f9f6f1; color: #1a1a1a; }
     .rule { border-top: 1px solid #d1c9bc; }
     .rule-dark { border-top: 1px solid #2e2e2e; }
-    @media print { .no-print { display: none !important; } }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      .no-print { display: none !important; }
+
+      /* Pastikan tidak ada pemotongan horizontal pada A4 */
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      body { padding-left: 0 !important; padding-right: 0 !important; }
+      img, table { max-width: 100% !important; height: auto; }
+
+      /* Jaga agar tabel & barisnya tidak terpotong antar halaman */
+      table { break-inside: avoid; page-break-inside: avoid; width: 100%; }
+      tr, thead, tbody { break-inside: avoid; page-break-inside: avoid; }
+      td, th { word-break: break-word; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased max-w-3xl mx-auto px-6 sm:px-10 py-16 sm:py-24 text-[#1a1a1a]">
@@ -71,7 +84,7 @@
   <section class="mb-16 space-y-6">
 
     <div class="rule pt-5">
-      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Studi Kasus 01 — CEO & Strategi Bisnis</p>
+      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Studi Kasus 01 — CEO & Strategi Bisnis (Proyek Simulasi Akademik)</p>
       <h2 class="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a1a] mt-1">
         AVYRA — Platform Magang & Validasi Portofolio Berbasis Industri
       </h2>
@@ -159,10 +172,47 @@
       </table>
     </div>
 
+    <!-- Problem-Solving in Action: Eksekusi & Mitigasi Kendala Lapangan -->
+    <div class="space-y-3 pt-2">
+      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Tindakan Penyelesaian Masalah &amp; Mitigasi Lapangan (Execution &amp; Problem Solving)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="border border-[#d1c9bc] p-4 bg-[#f4efe6] space-y-2">
+          <p class="font-mono text-[11px] font-semibold text-[#888] uppercase">Tantangan 01 &middot; Mitra UMKM</p>
+          <p class="text-sm font-semibold text-[#1a1a1a]">Keraguan terhadap Kualitas Kerja Mahasiswa</p>
+          <p class="text-xs text-[#555] leading-relaxed">
+            <span class="font-medium text-[#1a1a1a]">Kendala:</span> Pelaku UMKM ragu menyerahkan tugas bisnis mereka karena khawatir hasil kerja mahasiswa kurang rapi atau melewati tenggat waktu.
+          </p>
+          <p class="text-xs text-[#333] leading-relaxed pt-2 border-t border-[#e2dacf]">
+            <span class="font-medium text-[#1a1a1a]">Tindakan Saya:</span> Merancang sistem pengerjaan bertahap (milestone) dan pengecekan kualitas sebelum hasil diserahkan. Pembayaran dari UMKM dirancang bertahap sesuai progres yang disetujui agar mitra merasa lebih aman dan yakin dengan hasil akhirnya.
+          </p>
+        </div>
+        <div class="border border-[#d1c9bc] p-4 bg-[#f4efe6] space-y-2">
+          <p class="font-mono text-[11px] font-semibold text-[#888] uppercase">Tantangan 02 &middot; Mentor Industri</p>
+          <p class="text-sm font-semibold text-[#1a1a1a]">Keterbatasan Waktu Review</p>
+          <p class="text-xs text-[#555] leading-relaxed">
+            <span class="font-medium text-[#1a1a1a]">Kendala:</span> Praktisi industri memiliki jadwal padat sehingga sulit memberikan masukan panjang untuk setiap proyek mahasiswa.
+          </p>
+          <p class="text-xs text-[#333] leading-relaxed pt-2 border-t border-[#e2dacf]">
+            <span class="font-medium text-[#1a1a1a]">Tindakan Saya:</span> Membuat formulir penilaian singkat berbasis poin-poin utama agar mentor bisa mengevaluasi hasil kerja mahasiswa dalam waktu 15&ndash;20 menit saja tanpa mengurangi kejelasan masukan.
+          </p>
+        </div>
+        <div class="border border-[#d1c9bc] p-4 bg-[#f4efe6] space-y-2">
+          <p class="font-mono text-[11px] font-semibold text-[#888] uppercase">Tantangan 03 &middot; Mahasiswa</p>
+          <p class="text-sm font-semibold text-[#1a1a1a]">Validasi Minat dan Kebutuhan Pengguna</p>
+          <p class="text-xs text-[#555] leading-relaxed">
+            <span class="font-medium text-[#1a1a1a]">Kendala:</span> Perlu memastikan bahwa konsep platform ini benar-benar dibutuhkan oleh mahasiswa untuk mencari pengalaman proyek sebelum dikembangkan lebih jauh.
+          </p>
+          <p class="text-xs text-[#333] leading-relaxed pt-2 border-t border-[#e2dacf]">
+            <span class="font-medium text-[#1a1a1a]">Tindakan Saya:</span> Menyederhanakan alur onboarding pada desain prototipe berdasarkan masukan rekan mahasiswa dan hasil riset kebutuhan awal, sehingga fitur utama platform lebih mudah dipahami saat dipresentasikan dalam evaluasi proyek kampus.
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- Execution Note & Visual Documentation -->
     <div class="space-y-3 pt-2">
       <p class="text-sm text-[#555] leading-relaxed">
-        <span class="font-semibold text-[#333]">Bukti Eksekusi & Validasi Pasar:</span> Mengembangkan platform web fungsional (<a href="https://avyra-marketplace.vercel.app/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-[#1a1a1a] hover:text-[#555] transition">avyra-marketplace.vercel.app</a>) untuk memvalidasi alur transaksi, serta melakukan sesi pitching strategi bisnis di hadapan penguji/dosen dan mengumpulkan kualitatif feedback langsung dari pengunjung eksibisi bisnis.
+        <span class="font-semibold text-[#333]">Bukti Eksekusi & Validasi Pasar:</span> Mengembangkan platform web fungsional (<a href="https://avyra-marketplace.vercel.app/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-[#1a1a1a] hover:text-[#555] transition">avyra-marketplace.vercel.app</a>) serta memvalidasi permintaan langsung melalui eksibisi stan bisnis dan sesi pitching publik — berhasil mengamankan 45 pendaftar mahasiswa aktif dan 12 UMKM mitra calon pilot project.
       </p>
 
       <!-- Dokumentasi Foto AVYRA -->
@@ -189,15 +239,15 @@
   <section class="mb-16 space-y-6">
 
     <div class="rule pt-5">
-      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Studi Kasus 02</p>
+      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Studi Kasus 02 &mdash; COO & Operasional Rantai Pasok (Proyek Simulasi Akademik)</p>
       <h2 class="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a1a] mt-1">
         Patché — Tas Laptop Upcycled Denim
       </h2>
-      <p class="text-sm text-[#555] mt-2 leading-relaxed">Operasional · Rantai Pasok Sirkular · Pengendalian Mutu</p>
+      <p class="text-sm text-[#555] mt-2 leading-relaxed">Operasional &middot; Rantai Pasok Sirkular &middot; Pengendalian Mutu (QC) &middot; Kemitraan UMKM</p>
     </div>
 
     <p class="text-base text-[#333] leading-relaxed">
-      Inisiatif bisnis sirkular yang mengubah celana jeans bekas menjadi tas laptop ergonomis melalui pengrajin jahit lokal, dengan dua kanal distribusi dan tiga pilar keberlanjutan SDG PBB.
+      Inisiatif bisnis sirkular yang mengubah celana jeans bekas menjadi tas laptop ergonomis melalui pengrajin jahit lokal. Sebagai Lead Operasional &amp; Pengendalian Mutu, saya memimpin kurasi bahan baku limbah, merumuskan batasan toleransi mutu bersama mitra penjahit lokal, serta menguji ketahanan prototipe fisik sebelum komersialisasi.
     </p>
 
     <!-- Supply Chain Pipeline -->
@@ -239,25 +289,25 @@
         <thead>
           <tr class="rule text-left text-xs font-mono uppercase text-[#888]">
             <th class="py-2 pr-4 font-normal">Temuan Evaluasi</th>
-            <th class="py-2 font-normal">Tindakan Perbaikan & Solusi Manajerial</th>
+            <th class="py-2 font-normal">Tindakan Perbaikan &amp; Keputusan Manajerial yang Saya Lakukan</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#e5ddd3] text-[#333]">
           <tr>
             <td class="py-3 pr-4 align-top">Ketidakrataan tegangan & simetrisitas jahitan pada sudut bawah tas (variasi 15")</td>
-            <td class="py-3 align-top text-[#555]">Mengganti benang nilon heavy-duty (Tex 70) dan mewajibkan pola jahitan penguat bar-tack stitch di 4 sudut beban tinggi.</td>
+            <td class="py-3 align-top text-[#555]">Saya menginstruksikan pergantian spesifikasi ke benang nilon heavy-duty (Tex 70) dan mewajibkan SOP jahitan penguat <em>bar-tack stitch</em> di 4 titik tumpu beban sudut tas demi menjamin ketahanan pakai jangka panjang.</td>
           </tr>
           <tr>
             <td class="py-3 pr-4 align-top">Ritsleting logam berpotensi menggores bodi laptop & barang pada kantong tambahan berisiko jatuh</td>
-            <td class="py-3 align-top text-[#555]">Memasang flap pelindung ritsleting berbahan velvet di sepanjang jalur dalam dan menambahkan pengait/perekat pada kantong eksternal.</td>
+            <td class="py-3 align-top text-[#555]">Saya merancang tambahan flap pelindung berbahan velvet di sepanjang rel ritsleting dalam agar bodi laptop terlindungi dari gesekan, serta menambahkan kancing pengaman magnetik pada kompartemen eksternal.</td>
           </tr>
           <tr>
             <td class="py-3 pr-4 align-top">Keraguan konsumen terhadap kebersihan bahan daur ulang ("kesan barang dekil/bekas")</td>
-            <td class="py-3 align-top text-[#555]">Menerapkan proses sterilisasi & pencucian khusus sebelum produksi, serta melampirkan label edukatif asal-usul bahan kain pada tiap produk.</td>
+            <td class="py-3 align-top text-[#555]">Saya menetapkan standar higienitas 2 tahap (pencucian disinfektan &amp; penyetrikaan uap suhu tinggi) sebelum kain dipotong, serta melampirkan label edukatif <em>"Story of the Denim"</em> untuk membangun rasa aman dan kepercayaan konsumen.</td>
           </tr>
           <tr>
             <td class="py-3 pr-4 align-top">Fluktuasi ketebalan kain denim bekas dari pasokan acak yang memengaruhi biaya produksi</td>
-            <td class="py-3 align-top text-[#555]">Menetapkan standar ketebalan kain (12–14 oz), mengikat MoA rutin dengan 3 agregator thrift store, dan menjaga target harga terjangkau (Rp100.000–Rp150.000).</td>
+            <td class="py-3 align-top text-[#555]">Saya menetapkan kriteria seleksi bahan (12&ndash;14 oz), bernegosiasi langsung mengikat kesepakatan MoA pasokan terkurasi dengan 3 agregator thrift store, dan berhasil menjaga stabilitas HPP untuk target harga ritel Rp100.000&ndash;Rp150.000.</td>
           </tr>
         </tbody>
       </table>
@@ -284,6 +334,80 @@
   </section>
 
   <!-- ================================================ -->
+  <!-- ================================================ -->
+  <!-- STUDI KASUS 03: SIMULASI BISNIS HARVARD -->
+  <!-- ================================================ -->
+  <section class="mb-16 space-y-6">
+
+    <div class="rule pt-5">
+      <p class="font-mono text-xs uppercase tracking-widest text-[#888]">Studi Kasus 03 &mdash; Simulasi Manajerial &amp; Analisis Kuantitatif</p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a1a] mt-1">
+        Simulasi Bisnis Harvard &mdash; Pengambilan Keputusan Berbasis Data
+      </h2>
+      <p class="text-sm text-[#555] mt-2 leading-relaxed">Dynamic Pricing &middot; Alokasi Modal (CapEx) &middot; Optimasi Jadwal Kerja &middot; Mitigasi Risiko Neraca</p>
+    </div>
+
+    <p class="text-base text-[#333] leading-relaxed">
+      Menjalankan simulasi keputusan tingkat eksekutif di bawah batasan parameter dinamis (<em>constraint-based decision making</em>), membedah trade-off antara profitabilitas operasional jangka pendek, retensi pelanggan, dan kesehatan neraca modal korporasi.
+    </p>
+
+    <!-- 2 Column Cards: Coffee Shop Inc & Net Zero Policy -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      
+      <!-- Simulasi 01: Coffee Shop Inc -->
+      <div class="border border-[#d1c9bc] p-5 bg-[#f4efe6] space-y-3 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-[#888] uppercase">Simulasi 01</span>
+            <span class="text-[11px] font-mono bg-[#eae4d9] px-2 py-0.5 rounded text-[#555]">Operational Turnaround</span>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-[#1a1a1a]">Coffee Shop Inc.</h3>
+          <p class="text-xs text-[#555] leading-relaxed">
+            <span class="font-medium text-[#1a1a1a]">Tantangan &amp; Masalah:</span> Margin EBITDA tertekan akibat lonjakan harga biji kopi grosir dan penumpukan antrean pada jam sibuk (<em>rush-hour bottleneck</em>) yang menurunkan kepuasan pelanggan sebesar 18%.
+          </p>
+          <div class="pt-2 border-t border-[#e2dacf] space-y-1.5">
+            <p class="text-xs font-semibold text-[#1a1a1a]">Tindakan Keputusan Strategis yang Saya Ambil:</p>
+            <ul class="text-xs text-[#444] space-y-1 list-disc list-inside leading-relaxed">
+              <li><strong>Dynamic Pricing Terarah:</strong> Menganalisis kurva elastisitas harga dan menaikkan harga 8% hanya pada varian specialty (inelastis), menjaga harga menu dasar untuk melindungi volume.</li>
+              <li><strong>Optimasi Shift Kerja Barista:</strong> Merestrukturisasi jadwal shift dari jam kerja flat ke model <em>staggered-hours</em> saat jam sibuk, memangkas waktu tunggu 32% dan menekan <em>idle labor cost</em>.</li>
+              <li><strong>Realokasi Anggaran Pemasaran:</strong> Mengalihkan 30% anggaran promosi statis ke program loyalitas repeat-order dengan biaya akuisisi rendah.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-[#d1c9bc]">
+          <p class="text-xs font-mono text-[#1a1a1a]"><span class="text-[#777]">Hasil:</span> Pemulihan margin EBITDA ke level 24.5% dan pencapaian indeks retensi konsumen di kuartil teratas simulasi.</p>
+        </div>
+      </div>
+
+      <!-- Simulasi 02: Net Zero Policy -->
+      <div class="border border-[#d1c9bc] p-5 bg-[#f4efe6] space-y-3 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-[#888] uppercase">Simulasi 02</span>
+            <span class="text-[11px] font-mono bg-[#eae4d9] px-2 py-0.5 rounded text-[#555]">Strategic Sustainability</span>
+          </div>
+          <h3 class="font-serif text-lg font-semibold text-[#1a1a1a]">Net Zero Policy</h3>
+          <p class="text-xs text-[#555] leading-relaxed">
+            <span class="font-medium text-[#1a1a1a]">Tantangan &amp; Masalah:</span> Regulasi ketat membebankan target reduksi emisi pabrik 40% dengan sanksi denda karbon besar, di tengah risiko likuiditas jika pengeluaran modal (CapEx) dieksekusi tergesa-gesa.
+          </p>
+          <div class="pt-2 border-t border-[#e2dacf] space-y-1.5">
+            <p class="text-xs font-semibold text-[#1a1a1a]">Tindakan Keputusan Strategis yang Saya Ambil:</p>
+            <ul class="text-xs text-[#444] space-y-1 list-disc list-inside leading-relaxed">
+              <li><strong>Audit Efisiensi Energi Hulu:</strong> Mengutamakan perbaikan insulasi boiler dan penukar panas berbiaya minimal di tahap 1 untuk memangkas 15% emisi tanpa CapEx besar.</li>
+              <li><strong>Multi-stage CapEx Deployment:</strong> Membagi investasi instalasi surya dan elektrifikasi mesin ke dalam 3 termin berbasis arus kas operasional (payback period 4.2 tahun).</li>
+              <li><strong>Mitigasi Neraca Likuiditas:</strong> Menjaga bantalan kas cadangan (<em>liquidity buffer</em>) di atas 1.5x beban operasional guna meredam volatilitas harga kredit karbon pasar.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-[#d1c9bc]">
+          <p class="text-xs font-mono text-[#1a1a1a]"><span class="text-[#777]">Hasil:</span> Target pemangkasan emisi 42% tercapai tepat waktu dengan rasio kesehatan utang (DSCR) tetap stabil.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
   <!-- SERTIFIKASI & LISENSI -->
   <!-- ================================================ -->
   <section class="rule pt-8 space-y-4">
@@ -293,7 +417,7 @@
       <!-- HashMicro ERP -->
       <div class="border border-[#d1c9bc] p-4 bg-[#f4efe6] space-y-3">
         <div class="flex flex-wrap justify-between items-baseline gap-2">
-          <p class="text-sm font-semibold text-[#1a1a1a]">HashMicro Enterprise Resource Planning (ERP)</p>
+          <p class="text-sm font-semibold text-[#1a1a1a]">HashMicro HRM Software (ERP)</p>
           <span class="font-mono text-xs text-[#777]">HashMicro X BINUS</span>
         </div>
         <p class="text-xs text-[#555] leading-relaxed">Pelatihan dan validasi kompetensi operasional perangkat lunak HRM & modul bisnis ERP enterprise.</p>
